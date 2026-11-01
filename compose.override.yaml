@@ -1,0 +1,81 @@
+# What this repository adds to the official Apache Airflow 3.3.2 compose file.
+#
+# compose.yaml is the file the Airflow project publishes for 3.3.2, unmodified
+# (compare it with airflow.apache.org/docs/apache-airflow/3.3.2/docker-compose.yaml).
+# Docker Compose reads this file on top of it automatically, because it sits in
+# the same folder under this name. Everything the book changes is here:
+#
+#   - no example DAGs, so the UI lists only the book's DAGs
+#   - include/ and data/ mounted into every Airflow container
+#   - the bakery's own Postgres warehouse, and the connection Airflow uses to reach it
+#   - the UI and the warehouse listen on this laptop only (127.0.0.1), on ports set in .env
+#
+# The secrets (Fernet key, API token secret, warehouse password) live in .env,
+# which `tasks up` creates on the first start. .env is never committed.
+
+x-oatmeadow-env: &oatmeadow-env
+  AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+  # Lets a DAG write `from include.bakery import ...`.
+  PYTHONPATH: /opt/airflow
+  # The connection id `bakery_warehouse` (chapter 16 explains connections).
+  AIRFLOW_CONN_BAKERY_WAREHOUSE: postgresql://bakery:${WAREHOUSE_PASSWORD:?run "tasks up" once to create .env}@warehouse:5432/bakery
+
+x-oatmeadow-volumes: &oatmeadow-volumes
+  - ${AIRFLOW_PROJ_DIR:-.}/include:/opt/airflow/include
+  - ${AIRFLOW_PROJ_DIR:-.}/data:/opt/airflow/data
+
+x-oatmeadow: &oatmeadow
+  environment: *oatmeadow-env
+  volumes: *oatmeadow-volumes
+
+services:
+  airflow-apiserver:
+    <<: *oatmeadow
+    ports: !override
+      - "127.0.0.1:${AIRFLOW_PORT:-8080}:8080"
+
+  airflow-scheduler:
+    <<: *oatmeadow
+
+  airflow-dag-processor:
+    <<: *oatmeadow
+
+  airflow-triggerer:
+    <<: *oatmeadow
+
+  airflow-worker:
+    <<: *oatmeadow
+    depends_on:
+      warehouse:
+        condition: service_healthy
+
+  # `tasks test`, `tasks lint` and `tasks data` run here. The whole repository
+  # is mounted at /opt/oatmeadow so pytest, ruff and make_data.py can see it.
+  airflow-cli:
+    environment: *oatmeadow-env
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/include:/opt/airflow/include
+      - ${AIRFLOW_PROJ_DIR:-.}/data:/opt/airflow/data
+      - ${AIRFLOW_PROJ_DIR:-.}:/opt/oatmeadow
+
+  # The bakery's warehouse: a second Postgres, separate from Airflow's own
+  # metadata database (the `postgres` service). Your data never goes there.
+  warehouse:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bakery
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:?run "tasks up" once to create .env}
+      POSTGRES_DB: bakery
+    volumes:
+      - warehouse-db-volume:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${WAREHOUSE_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bakery", "-d", "bakery"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+volumes:
+  warehouse-db-volume:

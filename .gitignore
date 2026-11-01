@@ -1,0 +1,13 @@
+# Made on your laptop, never committed
+.env
+.env.tmp
+data/
+logs/
+config/
+.airflow/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

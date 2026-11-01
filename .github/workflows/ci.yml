@@ -1,0 +1,44 @@
+# Lint and test on every push: the same checks as `tasks lint` and `tasks test`,
+# on a Linux runner instead of the containers.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    services:
+      # A throwaway warehouse for the tests. Trust auth: there is no password to keep.
+      warehouse:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bakery
+          POSTGRES_DB: bakery
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bakery -d bakery"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      AIRFLOW_HOME: ${{ github.workspace }}/.airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/dags
+      AIRFLOW_CONN_BAKERY_WAREHOUSE: postgresql://bakery@localhost:5432/bakery
+      OATMEADOW_DATA_DIR: ${{ github.workspace }}/data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Install Airflow 3.3.2, pytest and ruff
+        run: uv sync --locked
+      - name: Lint (ruff, with Airflow's AIR rules)
+        run: uv run ruff check
+      - name: Make the bakery data
+        run: uv run python scripts/make_data.py --out data
+      - name: Create Airflow's metadata database (SQLite, for the tests only)
+        run: uv run airflow db migrate
+      - name: Test
+        run: uv run pytest

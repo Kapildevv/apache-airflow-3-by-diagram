@@ -1,0 +1,2 @@
+# minute  hour  day-of-month  month  day-of-week  command
+0 6 * * * cd /home/you/apache-airflow-3-by-diagram && python3 scripts/ch02_nightly_script.py
