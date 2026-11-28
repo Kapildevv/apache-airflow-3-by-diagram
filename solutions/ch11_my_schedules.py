@@ -5,7 +5,7 @@ Switch the key in SCHEDULE between "preset", "cron" and "delta", save, and run
     tasks airflow dags test ch11_my_schedules 2026-09-09
 
 The task prints CronTriggerTimetable for the preset and the cron string, and
-DeltaTriggerTimetable for the timedelta: on 3.3.2 a bare cron string and a preset are
+DeltaTriggerTimetable for the timedelta: on 3.4.0 a bare cron string and a preset are
 both cron trigger timetables, and a timedelta is a delta trigger timetable. The
 start_date and end_date are written with pendulum in New York, so the cron forms run
 at midnight New York time. The timedelta repeats every 24 hours from the start_date.

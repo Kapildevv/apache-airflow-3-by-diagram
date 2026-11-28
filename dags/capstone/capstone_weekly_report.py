@@ -7,7 +7,7 @@ week's first day. The run has no logical date, so write_report reads week_start 
 Variables (chapter 16) and are read inside the task, never at the top of the file: report_dir
 (a folder, filled in by a template) and bakery_shops (a JSON list of the shops to add up).
 Milestone 5 adds the failure callback and retries through default_args, and a Deadline Alert
-(experimental in Airflow 3.3.2, chapter 18): a run still unfinished 30 seconds after it was queued
+(experimental in Airflow 3.4.0, chapter 18): a run still unfinished 30 seconds after it was queued
 makes the triggerer call plugins/capstone_alerts.py. A run started by hand has no events, so it
 writes the week in the param week_start, and the param extra_wait_seconds slows it on purpose, to
 see the alert. Figure 42 and Plate 8.

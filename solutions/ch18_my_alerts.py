@@ -1,7 +1,7 @@
 """X18.3 solution: ch18_my_alerts fails on purpose, runs late on purpose, and still cleans up.
 
 tell_me is load's on_failure_callback, so its line is in the log of load. The Deadline Alert
-(experimental in Airflow 3.3.2) calls report_is_late in the triggerer once, 30 seconds after the
+(experimental in Airflow 3.4.0) calls report_is_late in the triggerer once, 30 seconds after the
 run is queued, while load is still sleeping. open_scratch is a setup task and remove_scratch its
 teardown, so remove_scratch is success after load has failed.
 """

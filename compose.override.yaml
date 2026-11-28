@@ -1,7 +1,7 @@
-# What this repository adds to the official Apache Airflow 3.3.2 compose file.
+# What this repository adds to the official Apache Airflow 3.4.0 compose file.
 #
-# compose.yaml is the file the Airflow project publishes for 3.3.2, unmodified
-# (compare it with airflow.apache.org/docs/apache-airflow/3.3.2/docker-compose.yaml).
+# compose.yaml is the file the Airflow project publishes for 3.4.0, unmodified
+# (compare it with airflow.apache.org/docs/apache-airflow/3.4.0/docker-compose.yaml).
 # Docker Compose reads this file on top of it automatically, because it sits in
 # the same folder under this name. Everything the book changes is here:
 #

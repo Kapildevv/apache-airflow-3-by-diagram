@@ -6,7 +6,7 @@ TODOs. Never print the password. Then:
   1. Add bakery_report in the web page (Admin, Connections, Add Connection): type Postgres,
      the warehouse's host, database, port and login, and the password from your .env file.
   2. Read it back with the CLI. This form masks the password:
-       tasks airflow connections list --show-values --hide-sensitive -o yaml
+       tasks airflow connections list --show-values --hide-sensitive --output yaml
   3. Unpause ch16_my_connection_check and run it: tasks airflow dags trigger ch16_my_connection_check
      Read the line in the task's log.
 """

@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Each problem below says what you see, why it happens, and the fix. Every fix was
-tried on Windows 11 with Docker Desktop (WSL 2) and Apache Airflow 3.3.2.
+tried on Windows 11 with Docker Desktop (WSL 2) and Apache Airflow 3.4.0.
 
 ## Windows: "running scripts is disabled on this system"
 

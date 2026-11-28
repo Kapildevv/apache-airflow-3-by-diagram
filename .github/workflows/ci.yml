@@ -37,7 +37,7 @@ jobs:
         run: sudo ln -sT "$GITHUB_WORKSPACE" /opt/airflow
       # setup-uv publishes no floating major tag after v7: pin the full version.
       - uses: astral-sh/setup-uv@v10.3.3
-      - name: Install Airflow 3.3.2, pytest and ruff
+      - name: Install Airflow 3.4.0, pytest and ruff
         run: uv sync --locked
       - name: Lint (ruff, with Airflow's AIR rules)
         run: uv run ruff check

@@ -1,6 +1,6 @@
 """Chapter 18: ch18_report_deadline writes the weekly report and raises a Deadline Alert if it is late.
 
-Deadline Alerts are experimental in Airflow 3.3.2. The alert measures from the moment the run is
+Deadline Alerts are experimental in Airflow 3.4.0. The alert measures from the moment the run is
 queued; 30 seconds is a value you can watch, and Maren's real limit would be minutes or hours.
 The report task waits `extra_wait_seconds` first (0 by default), so a run is on time unless you
 make it late on purpose. The callback is the async function report_is_late in

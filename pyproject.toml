@@ -4,12 +4,12 @@ version = "1.0.0"
 description = "Companion code for the book Apache Airflow 3 by Diagram: the Oatmeadow Bakehouse DAGs."
 readme = "README.md"
 license = "MIT"
-# The Python inside the apache/airflow:3.3.2 image is 3.13.
+# The Python inside the apache/airflow:3.4.0 image is 3.13.
 requires-python = ">=3.13,<3.14"
 # The same Airflow as the containers, for your editor's autocomplete and for CI.
 dependencies = [
-    "apache-airflow==3.3.2",
-    "apache-airflow-providers-postgres==7.0.2",
+    "apache-airflow==3.4.0",
+    "apache-airflow-providers-postgres==7.1.1",
 ]
 
 [dependency-groups]
@@ -20,11 +20,11 @@ dev = [
 
 [tool.uv]
 package = false
-# The provider and SDK versions the 3.3.2 image ships with.
+# The provider and SDK versions the 3.4.0 image ships with.
 constraint-dependencies = [
-    "apache-airflow-task-sdk==1.3.2",
-    "apache-airflow-providers-standard==1.19.0",
-    "apache-airflow-providers-common-sql==2.1.1",
+    "apache-airflow-task-sdk==1.4.0",
+    "apache-airflow-providers-standard==1.21.0",
+    "apache-airflow-providers-common-sql==2.4.0",
 ]
 
 [tool.pytest.ini_options]

@@ -1,7 +1,7 @@
 # Apache Airflow 3 by Diagram: companion code
 
 The runnable DAGs for the book *Apache Airflow 3 by Diagram*, by Kapil Dev V. Every
-DAG in the book is here, runs on Apache Airflow 3.3.2 in Docker, and passes `tests/`.
+DAG in the book is here, runs on Apache Airflow 3.4.0 in Docker, and passes `tests/`.
 The running case is **Oatmeadow Bakehouse**, a fictional bakery with three shops
 whose tills export one sales file each night.
 
@@ -56,7 +56,7 @@ If PowerShell says running scripts is disabled, or anything else goes wrong, see
 
 | Path | What |
 |---|---|
-| `compose.yaml` | Airflow's official compose file for 3.3.2, unmodified |
+| `compose.yaml` | Airflow's official compose file for 3.4.0, unmodified |
 | `compose.override.yaml` | everything this repository adds: no example DAGs, the bakery warehouse, the `include/` and `data/` mounts, the ports |
 | `.env.example` | the settings `.env` starts from (`.env` itself is never committed) |
 | `dags/` | one file per lesson, `chNN_<slug>.py`; the `dag_id` is the file name |
@@ -65,7 +65,7 @@ If PowerShell says running scripts is disabled, or anything else goes wrong, see
 | `scripts/make_data.py` | makes the bakery's till files and reference tables in `data/` |
 | `practice/`, `solutions/` | a starter and a worked solution for each Practice build exercise that needs a file |
 | `tests/` | DAG integrity tests and one smoke test per chapter |
-| `pyproject.toml`, `uv.lock` | Airflow 3.3.2 for your editor's autocomplete (`uv sync`), pytest, ruff. On Windows this is for the editor only: Airflow itself runs in the containers, and importing it on Windows prints a warning that it needs Linux or macOS |
+| `pyproject.toml`, `uv.lock` | Airflow 3.4.0 for your editor's autocomplete (`uv sync`), pytest, ruff. On Windows this is for the editor only: Airflow itself runs in the containers, and importing it on Windows prints a warning that it needs Linux or macOS |
 | `.github/workflows/ci.yml` | ruff and pytest on every push |
 
 ## Chapters, files and figures

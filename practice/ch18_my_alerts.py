@@ -6,7 +6,7 @@ Then start the DAG once and let it finish (about a minute):
   tasks airflow dags trigger ch18_my_alerts
 Read the states of its three tasks (tasks airflow tasks states-for-dag-run ch18_my_alerts <run_id>),
 the callback's line in the log of load, and the triggerer's log (tasks logs airflow-triggerer, then
-Ctrl+C) for one REPORT LATE line. Deadline Alerts are experimental in Airflow 3.3.2.
+Ctrl+C) for one REPORT LATE line. Deadline Alerts are experimental in Airflow 3.4.0.
 """
 
 import time
